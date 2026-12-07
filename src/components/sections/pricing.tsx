@@ -35,7 +35,8 @@ function CarePlanItem({ item }: { item: typeof CARE_PLAN_ITEMS[number] }) {
 }
 
 function PriceLine({ tier, mode, popular }: { tier: Tier; mode: "build" | "year"; popular?: boolean }) {
-  const isRange = false;
+  /** A fixed package price shows bare; the "+" is only for open-ended quotes. */
+  const openEnded = tier.build.from !== tier.build.to;
 
   // First-year totals, so the toggle shows a comparable number.
   const yearLow = tier.build.from + tier.monthly * 12;
@@ -56,7 +57,7 @@ function PriceLine({ tier, mode, popular }: { tier: Tier; mode: "build" | "year"
       <p className="tnum mt-2.5 font-display text-[clamp(2rem,13.5cqw,3rem)] font-semibold leading-none tracking-[-0.045em] text-[var(--text-primary)]">
         <span className="align-[0.2em] text-[0.5em] font-medium text-[var(--text-muted)]">₱</span>
         {peso(from)}
-        {isRange ? null : <span className="text-[var(--text-muted)]">+</span>}
+        {openEnded ? <span className="text-[var(--text-muted)]">+</span> : null}
       </p>
       <p className={cn("mt-3 text-[15px] leading-relaxed", popular ? "text-[var(--text-secondary)]" : "text-[var(--text-muted)]")}>
         {mode === "build" ? (
@@ -279,8 +280,7 @@ export function Pricing() {
           </Magnetic>
         </div>
         <p className="mt-4 text-center text-[12.5px] text-[var(--text-muted)]">
-          All prices in Philippine pesos and inclusive of hosting. Final quote depends on page count
-          and features — you&apos;ll always see it before anything is built.
+          All prices in Philippine pesos and inclusive of hosting. {pricing.customNote}
         </p>
       </Reveal>
     </Section>
