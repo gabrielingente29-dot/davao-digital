@@ -566,26 +566,11 @@
     <!-- STRUCTURED-DATA:END -->
 
     <!-- ==================== ANALYTICS ====================
-         Set GA_ID below to your GA4 Measurement ID (looks like G-XXXXXXXXXX) to
-         enable Google Analytics. While it still contains “XXXX” the snippet does
-         nothing at all — no network request, no console noise — so it is safe
-         to ship as-is. -->
-    <script>
-      (function () {
-        var GA_ID = "G-XXXXXXXXXX"; // set this to your real GA4 Measurement ID
-        if (GA_ID.indexOf("XXXX") !== -1 || !/^G-[A-Z0-9]{8,}$/.test(GA_ID)) return;
-        var s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () {
-          window.dataLayer.push(arguments);
-        };
-        window.gtag("js", new Date());
-        window.gtag("config", GA_ID, { anonymize_ip: true });
-      })();
-    </script>
+         GA4 is injected at build time and has ONE source of truth: VITE_GA_ID in
+         .env (copy .env.example and paste the measurement ID there). With a real
+         G- id the build adds the gtag snippet; with none, this marker becomes a
+         comment — no placeholder and no googletagmanager request is ever shipped. -->
+    <!-- GA4:INJECT -->
   </head>
 
   <body>

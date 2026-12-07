@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock, Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
+import { AlertTriangle, ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
 import * as React from "react";
 
 import { GridField, MeshField } from "@/components/art/mesh";
@@ -19,14 +19,37 @@ const nextSteps = [
 /** Where the form posts. Served by the Worker/Pages Function in /functions. */
 const ENQUIRY_ENDPOINT = "/api/enquiry";
 
+type EnquiryPayload = {
+  name: string;
+  business: string;
+  email: string;
+  reach: string;
+  message: string;
+};
+
+/**
+ * The visible fallback: a real mailto: the visitor can click, pre-filled with
+ * what they typed. Used only when /api/enquiry did not accept the lead.
+ */
+function mailtoFor(lead: EnquiryPayload) {
+  const subject = encodeURIComponent(`Free site preview — ${lead.business || lead.name}`);
+  const body = encodeURIComponent(
+    `Name: ${lead.name}\nBusiness: ${lead.business}\nEmail: ${lead.email}\nFacebook page or phone: ${lead.reach}\n\n${lead.message}`,
+  );
+  return `mailto:${brand.email}?subject=${subject}&body=${body}`;
+}
+
 export function FinalCta() {
   /**
-   * `idle` → waiting · `sending` → POST in flight · `fallback` → the endpoint
-   * was unreachable, so we handed the lead to the visitor's mail app instead.
-   * A successful submit navigates to /thanks.html, so there is no "sent" state
-   * to render here.
+   * `idle` → waiting · `sending` → POST in flight. A successful submit (a real
+   * 2xx from /api/enquiry) navigates to /thanks.html, so there is no "sent"
+   * state to render here. Any other outcome — a non-OK status or a network
+   * failure — renders the error panel below with a pre-filled mailto: link, so
+   * the visitor always has a working way to reach us.
    */
-  const [status, setStatus] = React.useState<"idle" | "sending" | "fallback">("idle");
+  const [status, setStatus] = React.useState<"idle" | "sending">("idle");
+  /** Set only when the POST did not succeed: the visitor's mailto: fallback. */
+  const [fallbackHref, setFallbackHref] = React.useState<string | null>(null);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -42,6 +65,7 @@ export function FinalCta() {
     };
 
     setStatus("sending");
+    setFallbackHref(null);
 
     try {
       const response = await fetch(ENQUIRY_ENDPOINT, {
@@ -50,18 +74,14 @@ export function FinalCta() {
         body: JSON.stringify(payload),
       });
       if (!response.ok) throw new Error(`Enquiry endpoint returned ${response.status}`);
+      // Only a real 2xx counts as sent.
       window.location.assign("/thanks.html");
     } catch {
-      // The endpoint is not deployed yet, or the visitor is offline. Never lose
-      // the lead: fall back to their own mail app and tell them what happened.
-      const subject = encodeURIComponent(
-        `Free site preview — ${payload.business || payload.name}`,
-      );
-      const body = encodeURIComponent(
-        `Name: ${payload.name}\nBusiness: ${payload.business}\nEmail: ${payload.email}\nFacebook page or phone: ${payload.reach}\n\n${payload.message}`,
-      );
-      window.location.href = `mailto:${brand.email}?subject=${subject}&body=${body}`;
-      setStatus("fallback");
+      // The endpoint is not configured, is failing, or the visitor is offline.
+      // Never lose the lead — and never pretend it was delivered: show the error
+      // with a mailto: the visitor can click themselves.
+      setFallbackHref(mailtoFor(payload));
+      setStatus("idle");
     }
   };
 
@@ -105,30 +125,41 @@ export function FinalCta() {
                     Five quick fields. That&apos;s all we need to start.
                   </p>
 
-                  {status === "fallback" ? (
-                    <div className="mt-8 rounded-3xl border border-teal-brand/25 bg-teal-brand/[0.07] p-6">
-                      <span className="grid size-11 place-items-center rounded-full bg-ocean-brand">
-                        <Check className="size-5 text-ink-950" />
+                  {fallbackHref ? (
+                    <div
+                      role="alert"
+                      className="mt-8 rounded-3xl border border-amber-400/30 bg-amber-400/[0.07] p-6"
+                    >
+                      <span className="grid size-11 place-items-center rounded-full bg-amber-400/15">
+                        <AlertTriangle className="size-5 text-amber-400" />
                       </span>
-                      <p className="mt-4 font-display text-[1.15rem] font-semibold text-white">
-                        One more tap — send that email.
+                      <p className="mt-4 font-display text-[1.15rem] font-semibold text-[var(--text-primary)]">
+                        We couldn&apos;t send that automatically.
                       </p>
                       <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
-                        We opened your email app with everything filled in — just hit send. If it
-                        didn&apos;t open, message us on Messenger and we&apos;ll pick it up
-                        from there.
+                        Nothing has reached us yet. Send it to us directly — the button below
+                        opens your email app with your name, email and message already filled
+                        in — or message Davao Digital on Messenger and we&apos;ll pick it up
+                        there.
                       </p>
                       <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                         <Button asChild size="default" className="sm:flex-1">
+                          <a href={fallbackHref}>
+                            <Mail className="size-4" />
+                            Email {brand.email}
+                          </a>
+                        </Button>
+                        <Button asChild variant="secondary" size="default" className="sm:flex-1">
                           <a href={brand.messenger} target="_blank" rel="noreferrer noopener">
                             <MessageCircle className="size-4" />
-                            Messenger
+                            Message Davao Digital
                           </a>
                         </Button>
                       </div>
                     </div>
-                  ) : (
-                    <form className="relative mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
+                  ) : null}
+
+                  <form className="relative mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
                       <div className="grid gap-5 sm:grid-cols-2">
                         <div>
                           <Label htmlFor="name">Your name</Label>
@@ -196,8 +227,7 @@ export function FinalCta() {
                         <ShieldCheck className="size-3.5 text-teal-brand/80" />
                         We never share your details. No spam, no mailing list.
                       </p>
-                    </form>
-                  )}
+                  </form>
                 </div>
               </div>
             </Reveal>
