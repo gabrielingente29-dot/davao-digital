@@ -13,8 +13,8 @@ const LAST_UPDATED = "11 October 2026";
 const PACKAGE_LINES = pricing.tiers.map((tier) => {
   const range =
     tier.build.from === tier.build.to
-      ? `₱${peso(tier.build.from)}+`
-      : `₱${peso(tier.build.from)}–${peso(tier.build.to)}`;
+      ? `₱${peso(tier.build.from)}`
+      : `₱${peso(tier.build.from)}–₱${peso(tier.build.to)}`;
   return `${tier.name} — ${range} one-time, covering ${tier.included
     .filter(
       (item) =>
@@ -41,7 +41,7 @@ const sections: Block[] = [
     ],
     list: [
       ...PACKAGE_LINES,
-      `${pricing.tiers[0].name === "Basic" ? "All packages" : "All packages"} include design, build, hosting and management for the build period. You own your domain, always.`,
+      "All packages include design, build, hosting and management for the build period. You own your domain, always.",
     ],
   },
   {
@@ -64,7 +64,7 @@ const sections: Block[] = [
   {
     heading: "Changes and revisions",
     paras: [
-      "Each package includes a set number of revision rounds before launch — 1 round on Basic, 2 on Professional and 3 on Premium. A round is one batch of changes sent to us at once.",
+      "Each package includes a set number of revision rounds before launch — 1 round on Template Website, 2 on Professional and 3 on Premium. A round is one batch of changes sent to us at once.",
       "We do not start a new round until you have seen the previous one, so nothing gets lost. Changes requested after launch are handled under the Care Plan, which includes content edits every month.",
     ],
   },
