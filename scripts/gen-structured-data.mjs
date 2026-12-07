@@ -48,6 +48,14 @@ try {
   const { brand, services, pricing, faqs, about, footer, hero, featuredProject } =
     await server.ssrLoadModule("/src/data/site.ts");
 
+  const peso = (amount) => `₱${amount.toLocaleString("en-PH")}`;
+
+  /** Fixed package prices read bare; a "+" only belongs on open-ended quotes. */
+  const tierPrice = (tier) =>
+    tier.build.from === tier.build.to
+      ? peso(tier.build.from)
+      : `${peso(tier.build.from)}–${peso(tier.build.to)}`;
+
   const businessId = `${SITE}/#business`;
   const organizationId = `${SITE}/#organization`;
 
@@ -113,7 +121,7 @@ try {
         "Digital marketing",
         "Meta ads management",
       ],
-      priceRange: `₱${pricing.tiers[0].build.from.toLocaleString("en-PH")}–₱${pricing.tiers[2].build.from.toLocaleString("en-PH")}+`,
+      priceRange: `${peso(pricing.tiers[0].build.from)}–${peso(pricing.tiers[2].build.from)}`,
       currenciesAccepted: "PHP",
       paymentAccepted: "Cash, GCash, Bank transfer",
       openingHoursSpecification: [
@@ -131,7 +139,7 @@ try {
         itemListElement: pricing.tiers.map((tier) => ({
           "@type": "Offer",
           name: `${tier.name} website package`,
-          description: `${tier.tagline} From ₱${tier.build.from.toLocaleString("en-PH")}+ one-time, then ₱${tier.monthly.toLocaleString("en-PH")} per month for the Care Plan.`,
+          description: `${tier.tagline} ${tierPrice(tier)} one-time, then ₱${tier.monthly.toLocaleString("en-PH")} per month for the Care Plan.`,
           priceCurrency: "PHP",
           price: String(tier.build.from),
           priceSpecification: {
