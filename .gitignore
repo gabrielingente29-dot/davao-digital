@@ -3,6 +3,11 @@ node_modules/
 .pnp
 .pnp.js
 
+# Bun lockfile — this project installs from package-lock.json; a committed
+# bun.lock has broken the Cloudflare build before. Keep it local only.
+bun.lock
+bun.lockb
+
 # Build output — Cloudflare (or any host) rebuilds this from source
 dist/
 dist-ssr/
