@@ -67,7 +67,7 @@ export const hero = {
   secondaryCta: { label: "See our work", href: "#work" },
   priceTeaser: {
     fromLabel: "From",
-    build: 10000,
+    build: 9990,
     buildNote: "one-time build",
     monthly: 3000,
     monthlyNote: "/month Care Plan",
@@ -204,7 +204,7 @@ export type Tier = {
 };
 
 export const pricing = {
-  eyebrow: "Pricing · Basic from ₱10,000",
+  eyebrow: "Pricing · From ₱9,990",
   heading: "Clear prices. No surprise invoices.",
   body:
     "Every package includes design, build, hosting and management. You own your domain, always.",
@@ -212,33 +212,39 @@ export const pricing = {
   toggle: { build: "One-time build", year: "First year, all in" },
   tiers: [
     {
-      id: "basic",
-      name: "Basic",
-      tagline: "A professional online presence for small businesses and startups.",
-      build: { from: 10000, to: 13000 },
+      id: "template",
+      name: "Template Website",
+      tagline: "A one-page site built from a Davao Digital template, fitted to your business.",
+      build: { from: 9990, to: 9990 },
       monthly: 3000,
       included: [
-        "1–3 pages",
-        "Modern, clean layout",
-        "Mobile-responsive design",
-        "Contact form",
-        "Basic SEO setup",
-        "Fast loading speed",
+        "One page, built from a template picked to fit your business (dentist or clinic, restaurant, salon, services)",
+        "Your photos and business details swapped in",
+        "Mobile-ready design",
+        "Contact and enquiry form",
+        "Google Maps location",
+        "Local SEO basics",
         "1 revision round",
         "Live in 7 days",
       ],
       adds: [],
-      cta: "Start with Basic",
+      cta: "Start with Template",
     },
     {
       id: "professional",
       name: "Professional",
       tagline: "A complete website built for growing businesses.",
-      build: { from: 15000, to: 20000 },
+      build: { from: 19970, to: 19970 },
       monthly: 3000,
       included: [
         "5–6 pages",
+        "Everything in Template",
         "Custom design tailored to your brand",
+        "Copywriting help",
+        "Service pages",
+        "Gallery",
+        "Reviews",
+        "Analytics",
         "Conversion-focused layout",
         "Enhanced content structure",
         "Mobile-responsive design",
@@ -256,10 +262,11 @@ export const pricing = {
       id: "premium",
       name: "Premium",
       tagline: "A full-scale website for ambitious brands.",
-      build: { from: 25000, to: 25000 },
+      build: { from: 24990, to: 24990 },
       monthly: 3000,
       included: [
         "9–10 pages",
+        "Everything in Professional",
         "Premium design with a polished, high-end brand feel",
         "Lead- and conversion-optimized structure",
         "Enhanced content structure",
@@ -275,6 +282,8 @@ export const pricing = {
   ] satisfies Tier[],
   /** Shown under the cards. */
   reassurance: ["No lock-in.", "You own your domain.", "Free preview before you pay."],
+  /** Custom work is quoted separately — deliberately outside the three cards. */
+  customNote: "Need online ordering or payments? That's custom work, quoted separately.",
 };
 
 /* ------------------------------ PREVIOUS WORK ----------------------------- */
@@ -419,7 +428,7 @@ export const faqs = [
   },
   {
     q: "How much does a website cost in Davao City?",
-    a: "Our packages run from ₱10,000 to ₱25,000+ depending on page count and features, plus an optional ₱3,000 per month Care Plan for hosting, updates, backups and support. We are not VAT-registered, so no VAT is added. That's deliberately in line with what local businesses in Davao City and Mindanao can carry — no agency retainers.",
+    a: "Our packages are ₱9,990 for a one-page Template Website, ₱19,970 for Professional and ₱24,990 for Premium, plus an optional ₱3,000 per month Care Plan for hosting, updates, backups and support. We are not VAT-registered, so no VAT is added. That's deliberately in line with what local businesses in Davao City and Mindanao can carry — no agency retainers.",
   },
   {
     q: "Do you build websites for businesses across Mindanao?",
@@ -431,7 +440,7 @@ export const faqs = [
   },
   {
     q: "How long does a website take to build?",
-    a: "Most projects go live within seven days of getting your logo, photos and prices. A simple one- to three-page Basic site can be finished in a couple of days; a nine- to ten-page Premium site with more content usually takes the full week. The clock starts when your materials arrive, not when you first message us.",
+    a: "Most projects go live within seven days of getting your logo, photos and prices. The one-page Template Website can be finished in a couple of days; a nine- to ten-page Premium site with more content usually takes the full week. The clock starts when your materials arrive, not when you first message us.",
   },
   {
     q: "Do you build websites for small businesses in Davao?",
@@ -509,7 +518,7 @@ export const about = {
   ],
   stats: [
     { value: "7 days", label: "From first message to a live website" },
-    { value: "₱10,000", label: "Starting price, one-time build" },
+    { value: "₱9,990", label: "Starting price, one-time build" },
     { value: "₱3,000/mo", label: "Care Plan: hosting, updates, support" },
     { value: "Free", label: "Preview built before you pay" },
   ],
