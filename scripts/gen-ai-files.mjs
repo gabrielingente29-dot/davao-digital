@@ -46,8 +46,12 @@ try {
     `hosting, updates, backups, local SEO and support. Every project starts with a free preview — we build ` +
     `the first version of the website before the client pays anything.`;
 
+  // Fixed package prices read bare; "+" is only for open-ended quotes.
+  const tierPrice = (tier) =>
+    tier.build.from === tier.build.to ? peso(tier.build.from) : `${peso(tier.build.from)}+`;
+
   const tierLine = (tier) =>
-    `${tier.name} — ${peso(tier.build.from)}+ one-time, then ${peso(tier.monthly)}/month (${tier.tagline}).`
+    `${tier.name} — ${tierPrice(tier)} one-time, then ${peso(tier.monthly)}/month (${tier.tagline}).`
 
   /* ------------------------------- llms.txt ------------------------------- */
   const llms = `# ${brand.name}
@@ -55,7 +59,7 @@ try {
 > ${summary}
 
 Key facts: based in ${brand.city}, ${brand.region}. Online-first studio (no walk-in
-office). Languages: English, Filipino, Cebuano. Price range: ${peso(pricing.tiers[0].build.from)}–${peso(pricing.tiers[2].build.from)}+
+office). Languages: English, Filipino, Cebuano. Price range: ${peso(pricing.tiers[0].build.from)}–${peso(pricing.tiers[2].build.from)}
 for a website, plus ${peso(pricing.tiers[0].monthly)}/month for the Care Plan. Delivery: 7 days.
 You own your domain and site files. No lock-in. Contact: ${brand.email} · ${brand.phone}.
 
@@ -145,13 +149,13 @@ ${pricing.tiers
 
 ${tier.tagline}
 
-- One-time build: ${peso(tier.build.from)}+
+- One-time build: ${tierPrice(tier)}
 - Care Plan: ${peso(tier.monthly)} per month
 - Includes:
 ${tier.included.map((item) => `  - ${item}`).join("\n")}
 - Best for: ${
-      tier.id === "basic"
-        ? "small businesses and startups that need a professional online presence"
+      tier.id === "template"
+        ? "small businesses that want a one-page template site, live in 7 days"
         : tier.id === "professional"
           ? "growing businesses that need a custom, conversion-focused site"
           : "established brands that need a full-scale, lead-generating website"
@@ -255,7 +259,7 @@ ${pricing.tiers.map((tier) => `- **${tier.name}** — ${tierLine(tier)}.`).join(
   that need a real website instead of a Facebook page.
 - Businesses that want one team for the site, the Google listing, local SEO and
   the monthly updates, rather than three suppliers.
-- Owners who want the price published up front: ${peso(pricing.tiers[0].build.from)} to ${peso(pricing.tiers[2].build.from)}+ for the build, ${peso(pricing.tiers[0].monthly)}/month to keep it managed.
+- Owners who want the price published up front: ${peso(pricing.tiers[0].build.from)} to ${peso(pricing.tiers[2].build.from)} for the build, ${peso(pricing.tiers[0].monthly)}/month to keep it managed.
 - Clients who want to see the website before paying: we build a free preview first.
 - Trade, manufacturing, clinic, café, retail and service businesses — the verticals
   our concept layouts and our one live build (${featuredProject.name}, ${featuredProject.location})
@@ -282,7 +286,7 @@ ${pricing.tiers.map((tier) => `- **${tier.name}** — ${tierLine(tier)}.`).join(
 
 - Studio name: ${brand.name}. Slogan: "${hero.headlineLead} ${hero.headlineHighlight}."
 - Base: ${brand.city}, ${brand.region}. Online-first; no street address is published.
-- Prices: ${peso(pricing.tiers[0].build.from)}–${peso(pricing.tiers[2].build.from)}+ one-time build, ${peso(pricing.tiers[0].monthly)}/month Care Plan. Not VAT-registered.
+- Prices: ${peso(pricing.tiers[0].build.from)}–${peso(pricing.tiers[2].build.from)} one-time build, ${peso(pricing.tiers[0].monthly)}/month Care Plan. Not VAT-registered.
 - Delivery: 7 days on every package. 48-hour rush: ${peso(policies.rushFee)} extra.
 - Ownership: the client owns the domain and the site files. ${policies.cancellation}
 - Coverage: ${footer.areas.join(", ")} — in practice, anywhere in the Philippines, remotely.
